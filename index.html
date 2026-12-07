@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242044">
+<title>プロセカ キャラクターランダム</title>
+<style>
+:root{color-scheme:dark;--bg:#17152b;--panel:#25213f;--accent:#ff7bac;--text:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#493c75 0,transparent 38%),radial-gradient(circle at 90% 90%,#71375c 0,transparent 35%),var(--bg);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:var(--text)}
+main{width:min(100%,520px);padding:clamp(24px,6vw,42px);border:1px solid #ffffff25;border-radius:28px;background:#25213feF;box-shadow:0 24px 80px #0007;text-align:center}
+.kicker{font-size:.78rem;letter-spacing:.18em;color:#f9a9c7}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);margin:.5rem 0}
+p{color:#d9d5e8;line-height:1.7}
+.result{margin:28px 0 20px;padding:24px 16px;border-radius:20px;background:linear-gradient(135deg,#39305d,#4b315a);min-height:145px;display:grid;place-content:center;gap:8px}
+.unit{font-size:.85rem;color:#f7b6d0}
+.name{font-size:clamp(1.7rem,7vw,2.5rem);font-weight:800}
+button{border:0;border-radius:999px;padding:16px 28px;width:100%;font-size:1.05rem;font-weight:800;color:#25182b;background:linear-gradient(90deg,#ff9bbd,#ffd1a8);cursor:pointer}
+button:active{transform:scale(.985)}
+a{display:inline-block;margin-top:18px;color:#ffd0e1;text-underline-offset:4px}
+.small{font-size:.78rem;color:#aaa5be;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">PROJECT SEKAI CHARACTER RANDOM</div>
+  <h1>プロセカ<br>キャラクターガチャ</h1>
+  <p>ボタンを押すと、公式サイトのキャラクターから<br>ランダムで1人を選びます。</p>
+  <section class="result" aria-live="polite">
+    <div class="unit" id="unit">READY?</div>
+    <div class="name" id="name">？？？</div>
+  </section>
+  <button id="draw">ランダムに選ぶ！</button>
+  <a id="open" href="https://pjsekai.sega.jp/character/index.html" target="_blank" rel="noopener" hidden>公式プロフィールを開く ↗</a>
+  <div class="small">© SEGA / © Colorful Palette Inc. / © Crypton Future Media, INC.<br>非公式ファン制作ページです。</div>
+</main>
+<script>
+const characters = [
+  ["Leo/need","星乃一歌","unite01","ichika"],
+  ["Leo/need","天馬咲希","unite01","saki"],
+  ["Leo/need","望月穂波","unite01","honami"],
+  ["Leo/need","日野森志歩","unite01","shiho"],
+  ["MORE MORE JUMP！","花里みのり","unite02","minori"],
+  ["MORE MORE JUMP！","桐谷遥","unite02","haruka"],
+  ["MORE MORE JUMP！","桃井愛莉","unite02","airi"],
+  ["MORE MORE JUMP！","日野森雫","unite02","shizuku"],
+  ["Vivid BAD SQUAD","小豆沢こはね","unite03","kohane"],
+  ["Vivid BAD SQUAD","白石杏","unite03","an"],
+  ["Vivid BAD SQUAD","東雲彰人","unite03","akito"],
+  ["Vivid BAD SQUAD","青柳冬弥","unite03","toya"],
+  ["ワンダーランズ×ショウタイム","天馬司","unite04","tsukasa"],
+  ["ワンダーランズ×ショウタイム","鳳えむ","unite04","emu"],
+  ["ワンダーランズ×ショウタイム","草薙寧々","unite04","nene"],
+  ["ワンダーランズ×ショウタイム","神代類","unite04","rui"],
+  ["25時、ナイトコードで。","宵崎奏","unite05","kanade"],
+  ["25時、ナイトコードで。","朝比奈まふゆ","unite05","mafuyu"],
+  ["25時、ナイトコードで。","東雲絵名","unite05","ena"],
+  ["25時、ナイトコードで。","暁山瑞希","unite05","mizuki"],
+  ["バーチャル・シンガー","初音ミク","virtualsinger","miku"],
+  ["バーチャル・シンガー","鏡音リン","virtualsinger","rin"],
+  ["バーチャル・シンガー","鏡音レン","virtualsinger","len"],
+  ["バーチャル・シンガー","巡音ルカ","virtualsinger","luka"],
+  ["バーチャル・シンガー","MEIKO","virtualsinger","meiko"],
+  ["バーチャル・シンガー","KAITO","virtualsinger","kaito"]
+];
+const base = "https://pjsekai.sega.jp/character/";
+const draw = document.getElementById("draw");
+const name = document.getElementById("name");
+const unit = document.getElementById("unit");
+const open = document.getElementById("open");
+let selected = null;
+draw.addEventListener("click", () => {
+  selected = characters[Math.floor(Math.random() * characters.length)];
+  unit.textContent = selected[0];
+  name.textContent = selected[1];
+  open.href = `${base}${selected[2]}/${selected[3]}/index.html`;
+  open.hidden = false;
+  draw.textContent = "もう一度引く！";
+});
+</script>
+</body>
+</html>
